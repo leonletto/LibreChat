@@ -1,0 +1,42 @@
+# Test LibreChat Configuration
+# Used for unit and integration testing
+
+endpoints:
+  custom:
+    - name: "Ollama Local"
+      apiKey: "ollama"
+      baseURL: "http://localhost:11434/api"
+      models:
+        default:
+          - "qwen2.5-coder:3b"
+          - "mistral:latest"
+      titleConvo: true
+      titleModel: "qwen2.5-coder:3b"
+      fetchOnStartup: false
+
+    - name: "OpenAI"
+      apiKey: "sk-test-key-12345"
+      baseURL: "https://api.openai.com/v1"
+      models:
+        default:
+          - "gpt-4"
+          - "gpt-3.5-turbo"
+      titleConvo: true
+      titleModel: "gpt-3.5-turbo"
+      fetchOnStartup: true
+      headers:
+        "User-Agent": "LibreChat/1.0"
+
+    - name: "Anthropic"
+      apiKey: "sk-ant-test-key"
+      baseURL: "https://api.anthropic.com"
+      models:
+        default:
+          - "claude-3-opus"
+          - "claude-3-sonnet"
+      titleConvo: false
+      fetchOnStartup: false
+
+version: "1.0"
+debug: false
+
